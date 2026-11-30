@@ -7,6 +7,8 @@ require_role([ROLE_ADMIN, ROLE_SUPER_ADMIN]);
 $pdo = db();
 $providers = list_providers($pdo);
 $pairs = provider_duplicate_pairs($providers);
+$pairsTotal = count($pairs);
+$pairs = array_slice($pairs, 0, 100);   // a page with thousands of rows is no use to anyone; fix these, then reload for more
 
 $pageTitle = 'Providers';
 $extraHead = '<link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">';
@@ -19,7 +21,8 @@ require __DIR__ . '/../../includes/header.php';
 <?php if (!$pairs): ?>
   <div class="empty-state">No likely duplicates found.</div>
 <?php else: ?>
-<div class="table-responsive"><table class="table table-sm align-middle">
+<?php if ($pairsTotal > count($pairs)): ?><p class="text-muted">Showing the first <?= count($pairs) ?> of <?= number_format($pairsTotal) ?> possible pairs. Merge or dismiss these, then reload to see more.</p><?php endif; ?>
+<div class="table-responsive" tabindex="0"><table class="table table-sm align-middle">
   <caption class="visually-hidden">Provider pairs that may be the same organization</caption>
   <thead><tr><th scope="col">Provider</th><th scope="col">Provider</th><th scope="col">Why</th><th scope="col">Action</th></tr></thead>
   <tbody>
@@ -46,7 +49,7 @@ require __DIR__ . '/../../includes/header.php';
 </form>
 
 <h2 class="h5 mt-4">All providers</h2>
-<div class="table-responsive"><table class="table table-sm table-hover align-middle" id="prov-table">
+<div class="table-responsive" tabindex="0"><table class="table table-sm table-hover align-middle" id="prov-table">
   <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Website</th><th scope="col">Scholarships</th><th scope="col" class="no-sort">Actions</th></tr></thead>
   <tbody>
   <?php foreach ($providers as $p): ?>

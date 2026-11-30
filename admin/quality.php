@@ -65,7 +65,7 @@ $pct = $sum['active'] > 0 ? round(100 * $sum['clean'] / $sum['active']) : 0;
 </div>
 
 <h2 class="h4">What is missing</h2>
-<div class="table-responsive mb-4"><table class="table table-sm w-auto">
+<div class="table-responsive mb-4" tabindex="0"><table class="table table-sm w-auto">
   <caption class="visually-hidden">Number of active scholarships missing each key field</caption>
   <thead><tr><th scope="col">Field</th><th scope="col" class="text-end">Records missing it</th></tr></thead>
   <tbody><?php foreach ($sum['missing_by'] as $m): ?><tr><td><?= e($m['label']) ?></td><td class="text-end"><?= (int)$m['count'] ?></td></tr><?php endforeach; ?></tbody>
@@ -88,7 +88,7 @@ $totalForType = $shown === 'duplicates' ? $sum['duplicates'] : $sum[$shown];
 <?php else: ?>
   <p class="small text-muted">Showing <?= count($rows) ?> of <?= (int)$totalForType ?>.
     <a href="<?= e(url('admin/quality.php?download=' . $shown)) ?>">Download all of them (CSV)</a></p>
-  <div class="table-responsive"><table class="table table-sm align-middle">
+  <div class="table-responsive" tabindex="0"><table class="table table-sm align-middle">
     <caption class="visually-hidden"><?= e($types[$shown]) ?></caption>
     <thead><tr><th scope="col">Scholarship</th><th scope="col">Provider</th><th scope="col">State</th><th scope="col">Collected by</th><th scope="col">What is wrong</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead>
     <tbody>
@@ -112,7 +112,7 @@ $totalForType = $shown === 'duplicates' ? $sum['duplicates'] : $sum[$shown];
 <h2 class="h4 mt-4">By student</h2>
 <p class="text-muted">Use this to report issues back to the person who collected the data.</p>
 <?php if (!$byStudent): ?><div class="empty-state">No scholarship is linked to a student yet.</div><?php else: ?>
-<div class="table-responsive"><table class="table table-sm align-middle">
+<div class="table-responsive" tabindex="0"><table class="table table-sm align-middle">
   <caption class="visually-hidden">Issue counts per contributing student</caption>
   <thead><tr><th scope="col">Student</th><th scope="col" class="text-end">Active</th><th scope="col" class="text-end">Expired</th><th scope="col" class="text-end">Stale</th><th scope="col" class="text-end">Missing fields</th></tr></thead>
   <tbody><?php foreach ($byStudent as $s): ?>

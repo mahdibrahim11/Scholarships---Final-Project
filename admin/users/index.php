@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../includes/users.php';
 require_role([ROLE_SUPER_ADMIN]);
 
 $pdo = db();
-$me = (int)auth_user()['id'];
+$myId = (int)auth_user()['id'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_csrf();
@@ -18,10 +18,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'set_role') {
         $role = (string)($_POST['role'] ?? '');
-        $err = in_array($role, ACCOUNT_ROLES, true) ? update_user_access($pdo, $me, $id, $role, null) : 'Choose a valid role.';
+        $err = in_array($role, ACCOUNT_ROLES, true) ? update_user_access($pdo, $myId, $id, $role, null) : 'Choose a valid role.';
         $err ? flash('danger', $err) : flash('success', $target['email'] . ' is now ' . role_label($role) . '.');
     } elseif ($action === 'activate' || $action === 'deactivate') {
-        $err = update_user_access($pdo, $me, $id, null, $action === 'activate');
+        $err = update_user_access($pdo, $myId, $id, null, $action === 'activate');
         $err ? flash('danger', $err) : flash('success', $target['email'] . ($action === 'activate' ? ' is active again.' : ' was deactivated and is signed out.'));
     } elseif ($action === 'reset_password') {
         $pw = generate_temp_password();
@@ -76,12 +76,12 @@ require __DIR__ . '/../../includes/header.php';
   <div class="col-auto"><button class="btn btn-primary" type="submit">Filter</button> <a class="btn btn-outline-secondary" href="<?= e(url('admin/users/index.php')) ?>">Clear</a></div>
 </form>
 <?php if (!$users): ?><div class="empty-state">No users match.</div><?php else: ?>
-<div class="table-responsive"><table class="table align-middle users-table">
+<div class="table-responsive" tabindex="0"><table class="table align-middle users-table">
   <caption class="visually-hidden">User accounts</caption>
   <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Last sign-in</th><th scope="col">Actions</th></tr></thead>
   <tbody>
   <?php foreach ($users as $u):
-      $isMe = (int)$u['id'] === $me;
+      $isMe = (int)$u['id'] === $myId;
       $lastSuper = $u['role'] === ROLE_SUPER_ADMIN && $u['is_active'] && $activeSupers <= 1; ?>
     <tr>
       <td><?= e($u['display_name']) ?><?= $isMe ? ' <span class="badge text-bg-info">you</span>' : '' ?></td>

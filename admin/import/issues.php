@@ -51,7 +51,7 @@ require __DIR__ . '/../../includes/header.php';
 
 <?php if (!$files): ?><div class="empty-state">No files have been loaded yet. Upload some on the Import data page.</div><?php else: ?>
 <h2 class="h4">By file</h2>
-<div class="table-responsive mb-4"><table class="table table-sm align-middle">
+<div class="table-responsive mb-4" tabindex="0"><table class="table table-sm align-middle">
   <caption class="visually-hidden">Result of each uploaded file</caption>
   <thead><tr><th scope="col">File</th><th scope="col">Student</th><th scope="col">Status</th><th scope="col" class="text-end">Rows</th><th scope="col" class="text-end">Ready</th>
     <th scope="col" class="text-end">Warning</th><th scope="col" class="text-end">Duplicate</th><th scope="col" class="text-end">Error</th><th scope="col"><span class="visually-hidden">Open</span></th></tr></thead>
@@ -64,7 +64,7 @@ require __DIR__ . '/../../includes/header.php';
 
 <h2 class="h4">Most common problems</h2>
 <?php if (!$summary): ?><div class="empty-state">No issues found. Nice.</div><?php else: ?>
-<div class="table-responsive"><table class="table table-sm align-middle">
+<div class="table-responsive" tabindex="0"><table class="table table-sm align-middle">
   <caption class="visually-hidden">Problems grouped by kind, most common first</caption>
   <thead><tr><th scope="col">Level</th><th scope="col">Column</th><th scope="col">Problem</th><th scope="col" class="text-end">Times</th><th scope="col" class="text-end">Files</th><th scope="col">Example</th></tr></thead>
   <tbody><?php foreach ($summary as $s): ?>

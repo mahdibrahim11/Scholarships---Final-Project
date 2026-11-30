@@ -100,3 +100,16 @@ tr.flag-thin td:first-child { box-shadow: inset 4px 0 0 #b45f06; }
 .due-month-row { border-left: 4px solid #b54708; }
 .saved-table { min-width: 44rem; }
 .deadlines-table { min-width: 34rem; }
+
+/* Iteration 9 (NFR-03): Bootstrap's stock outline/link colors fall just under 4.5:1 on the page background.
+   Darker shades, each checked at 4.5:1 or better against both white and --bg. */
+.btn-outline-primary   { --bs-btn-color: #0a58ca; --bs-btn-border-color: #0a58ca; --bs-btn-hover-bg: #0a58ca; --bs-btn-active-bg: #0a58ca; }
+.btn-outline-secondary { --bs-btn-color: #495057; --bs-btn-border-color: #6c757d; --bs-btn-hover-bg: #495057; --bs-btn-hover-border-color: #495057; --bs-btn-active-bg: #495057; }
+.btn-outline-success   { --bs-btn-color: #146c43; --bs-btn-border-color: #146c43; --bs-btn-hover-bg: #146c43; --bs-btn-hover-border-color: #146c43; --bs-btn-active-bg: #146c43; }
+.btn-outline-danger    { --bs-btn-color: #b02a37; --bs-btn-border-color: #b02a37; --bs-btn-hover-bg: #b02a37; --bs-btn-hover-border-color: #b02a37; --bs-btn-active-bg: #b02a37; }
+.nav-tabs .nav-link, .nav-pills .nav-link { --bs-nav-link-color: #0a58ca; --bs-nav-link-hover-color: #084298; }
+.nav-tabs .nav-link.active, .nav-pills .nav-link.active { --bs-nav-link-color: #212529; }
+a { --bs-link-color-rgb: 10, 88, 202; }
+/* Scrolling tables are keyboard-reachable (tabindex set in the markup); show where focus is. */
+.table-responsive:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.form-control:focus-visible, .form-select:focus-visible, .form-check-input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }

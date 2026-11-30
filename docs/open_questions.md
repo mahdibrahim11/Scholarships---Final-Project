@@ -37,3 +37,10 @@
 35. **Upcoming deadlines:** only items marked Interested or In Progress count as "upcoming". Is that the intended meaning? "Due soon" is 7 days or less (red) and 30 days or less (amber): OK?
 36. **Student account and child profile:** a student's profile is filled in by the student. Should a student under 13 be blocked from registering without a parent?
 
+37. **Requirement IDs for Iteration 9:** we assumed NFR-01 performance, NFR-02 security, NFR-03 accessibility, NFR-04 responsive, NFR-05 reliability/maintainability, and FR-DASH-03 usage statistics. Please confirm against the requirements document.
+38. **Performance target:** the spec gives none, so we used about 300 ms for public pages and 1 second for admin pages at 20,000 scholarships. What number does the instructor expect?
+39. **Registration and existing emails:** the form says an email is already registered (this tells a stranger the account exists). We kept it and added a rate limit. Should it say something vague instead?
+40. **No forgot-password / email verification:** there is no mail server. Is a Super-admin reset enough for the course?
+41. **Staging data:** may the staging site hold the class scholarship data, and does the instructor want an account on it?
+42. **NFR-06 to NFR-08:** we assumed 06 documentation, 07 testing and 08 deployment/maintainability. Please confirm against the requirements document.
+43. **Unrecognised file names:** a file whose name is not an assigned student is staged with "Student: Unknown" and can still be committed (rows then have no contributing student). Should the import refuse to commit such a batch?

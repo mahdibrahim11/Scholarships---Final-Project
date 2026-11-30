@@ -38,7 +38,7 @@ require __DIR__ . '/../../includes/header.php';
   <div class="col-sm-5"><label class="form-label" for="new-name">New entry</label><input class="form-control" id="new-name" name="name" required maxlength="<?= (int)$cfg['name_max'] ?>"></div>
   <div class="col-auto"><button class="btn btn-primary" type="submit">Add</button></div>
 </form>
-<div class="table-responsive"><table class="table table-sm align-middle ref-table">
+<div class="table-responsive" tabindex="0"><table class="table table-sm align-middle ref-table">
   <caption class="visually-hidden"><?= e($cfg['label']) ?></caption>
   <thead><tr><th scope="col"><?= $cfg['key'] === 'code' ? 'Code' : 'ID' ?></th><th scope="col">Name</th><th scope="col">Actions</th></tr></thead>
   <tbody>
