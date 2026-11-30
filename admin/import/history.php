@@ -19,7 +19,7 @@ require __DIR__ . '/../../includes/header.php';
 <?php if (!$batches): ?>
   <div class="empty-state">Nothing has been imported yet. <a href="<?= e(url('admin/import/index.php')) ?>">Upload the first file.</a></div>
 <?php else: ?>
-<div class="table-responsive">
+<div class="table-responsive" tabindex="0">
 <table class="table table-sm align-middle">
   <caption class="visually-hidden">All import batches, newest first</caption>
   <thead><tr>

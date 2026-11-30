@@ -103,7 +103,7 @@ function opt(string $value, string $label, bool $selected): string
     <?php endif; ?>
     <span class="text-muted small" id="selected-count" aria-live="polite">0 selected</span>
   </div>
-  <div class="table-responsive">
+  <div class="table-responsive" tabindex="0">
   <table class="table table-sm table-hover align-middle" id="schol-table">
     <caption class="visually-hidden">Scholarships. Use the checkboxes to select rows for a bulk action.</caption>
     <thead><tr>

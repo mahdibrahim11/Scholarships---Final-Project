@@ -74,7 +74,7 @@ require __DIR__ . '/../includes/header.php';
 <div class="tab-content">
 <div class="tab-pane fade show active" id="tab-students" role="tabpanel">
   <p><a href="<?= e(url('admin/coverage.php?download=students&target=' . $target)) ?>">Download as CSV</a></p>
-  <div class="table-responsive"><table class="table table-sm align-middle">
+  <div class="table-responsive" tabindex="0"><table class="table table-sm align-middle">
     <caption class="visually-hidden">Scholarships delivered by each student against a target of <?= $target ?></caption>
     <thead><tr><th scope="col">Student</th><th scope="col">State</th><th scope="col" class="text-end">State-level</th><th scope="col" class="text-end">National</th>
       <th scope="col" class="text-end">Total</th><th scope="col" class="text-end">In staging</th><th scope="col">Progress</th></tr></thead>
@@ -90,7 +90,7 @@ require __DIR__ . '/../includes/header.php';
 
 <div class="tab-pane fade" id="tab-states" role="tabpanel">
   <p><a href="<?= e(url('admin/coverage.php?download=states')) ?>">Download as CSV</a> &middot; National scholarships are in the next tab.</p>
-  <div class="table-responsive"><table class="table table-sm align-middle table-flag">
+  <div class="table-responsive" tabindex="0"><table class="table table-sm align-middle table-flag">
     <caption class="visually-hidden">State-level scholarships per state</caption>
     <thead><tr><th scope="col">State</th><th scope="col">Status</th><th scope="col" class="text-end">Active</th><th scope="col" class="text-end">Open now</th>
       <th scope="col" class="text-end">Middle</th><th scope="col" class="text-end">High</th><th scope="col" class="text-end">Providers</th><th scope="col">Other gaps</th><th scope="col">Assigned to</th></tr></thead>
@@ -103,7 +103,7 @@ require __DIR__ . '/../includes/header.php';
 
 <div class="tab-pane fade" id="tab-themes" role="tabpanel">
   <p><a href="<?= e(url('admin/coverage.php?download=themes')) ?>">Download as CSV</a></p>
-  <div class="table-responsive"><table class="table table-sm align-middle table-flag">
+  <div class="table-responsive" tabindex="0"><table class="table table-sm align-middle table-flag">
     <caption class="visually-hidden">National scholarships per theme</caption>
     <thead><tr><th scope="col">#</th><th scope="col">National theme</th><th scope="col">Status</th><th scope="col" class="text-end">Active</th><th scope="col" class="text-end">Open now</th>
       <th scope="col" class="text-end">Middle</th><th scope="col" class="text-end">Providers</th><th scope="col">Other gaps</th><th scope="col">Assigned to</th></tr></thead>

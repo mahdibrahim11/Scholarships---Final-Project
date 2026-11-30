@@ -42,6 +42,7 @@ require __DIR__ . '/../includes/header.php';
 <p class="no-print">
   <a class="btn btn-outline-primary btn-sm" href="<?= e(url('admin/quality.php')) ?>">Data quality</a>
   <a class="btn btn-outline-primary btn-sm" href="<?= e(url('admin/coverage.php')) ?>">Coverage report</a>
+  <a class="btn btn-outline-primary btn-sm" href="<?= e(url('admin/stats.php')) ?>">Usage statistics</a>
   <a class="btn btn-outline-primary btn-sm" href="<?= e(url('admin/export.php')) ?>">Export CSV</a>
   <a class="btn btn-outline-primary btn-sm" href="<?= e(url('admin/import/issues.php')) ?>">Import issues report</a>
 </p>

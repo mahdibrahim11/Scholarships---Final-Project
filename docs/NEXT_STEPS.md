@@ -35,13 +35,14 @@
 **Iteration 6: BUILT** (data quality, coverage, CSV export, Scholarship Facts, admin dashboard, combined files, import issues report). Left: load the real round-2 files and answer open questions 16-22.
 **Iteration 7: BUILT** (sign-in, registration, role checks on every page, Super-admin users/reference data/audit, access-control matrix). Left: answer open questions 23-30; run the matrix again after any new page.
 **Iteration 8: BUILT** (student and parent profiles, My Matches, save/un-save, status tracking, upcoming deadlines, parent dashboard, family isolation tests). Left: answer open questions 31-36; run `sql/008_iteration8_changes.sql` on an existing database.
-**Iterations 9-10:** per the spec.
+**Iteration 9: BUILT** (security headers/CSP/rate limits, accessibility + responsive fixes, usage statistics, indexes, staging guide + `tools/preflight.php`). Left: deploy staging yourselves and paste the URL in the sign-off; screen-reader and real-phone checks; run `sql/009_iteration9_changes.sql` on an existing database; answer open questions 37-41.
+**Iteration 10:** per the spec.
 
 ## Known gaps / things to decide
 - `users` table is a draft until the instructor sends the official schema.
 - Excel (`.xlsx`) parsing is not written. The spec suggests SheetJS in the browser. Until then, "Save as CSV (UTF-8)".
 - Staged rows currently store provider *name*; the commit step finds or creates the provider by a normalized key. A provider-merge screen is Iteration 4.
-- No CAPTCHA/rate limiting on Contact. Consider a honeypot field in Iteration 9.
+- Contact now has a honeypot, a 3-second timer and a rate limit (Iteration 9).
 
 
 ## Iteration 5 (search): built

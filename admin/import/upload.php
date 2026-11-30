@@ -41,7 +41,7 @@ require __DIR__ . '/../../includes/header.php';
 ?>
 <h1>Upload results</h1>
 <p><?= $staged ?> of <?= count($results) ?> file<?= count($results) === 1 ? '' : 's' ?> checked and staged. Nothing is saved to the scholarship list until you commit a batch.</p>
-<div class="table-responsive">
+<div class="table-responsive" tabindex="0">
 <table class="table align-middle">
   <caption class="visually-hidden">Result for each uploaded file</caption>
   <thead><tr><th scope="col">File</th><th scope="col">Student</th><th scope="col">Result</th><th scope="col">Rows</th><th scope="col"></th></tr></thead>

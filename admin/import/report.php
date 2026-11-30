@@ -87,7 +87,7 @@ $self = 'admin/import/report.php?batch=' . $batchId;
 <?php endif; ?>
 
 <?php if ($rows): ?>
-<div class="table-responsive">
+<div class="table-responsive" tabindex="0">
 <table class="table table-sm align-middle table-results">
   <caption class="visually-hidden">Rows in this import with their status and reasons</caption>
   <thead><tr><th scope="col">Row</th><th scope="col">Status</th><th scope="col">Scholarship</th><th scope="col">Provider</th><th scope="col">Reasons</th></tr></thead>

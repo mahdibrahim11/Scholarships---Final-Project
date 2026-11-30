@@ -6,6 +6,15 @@ $old = ['name' => '', 'email' => '', 'subject' => '', 'message' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_csrf();
+    // Spam guards: a hidden field only a robot fills in, a form that was "submitted" faster than a person can type, and a per-visitor limit.
+    $robot = trim((string)($_POST['website'] ?? '')) !== '' || (time() - (int)($_SESSION['contact_shown'] ?? 0)) < 3;
+    if ($robot) {
+        flash('success', 'Thanks! Your message was sent.');   // same answer, so a robot learns nothing
+        redirect('contact.php');
+    }
+    if (rate_limited(db(), 'contact', 5, 60)) {
+        $errors['message'] = 'You have sent several messages recently. Please wait a while and try again.';
+    }
     foreach ($old as $k => $_) {
         $old[$k] = trim((string)($_POST[$k] ?? ''));
     }
@@ -16,12 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (mb_strlen($old['message']) < 10 || mb_strlen($old['message']) > 5000) { $errors['message'] = 'Write a message between 10 and 5000 characters.'; }
 
     if (!$errors) {
+        rate_record(db(), 'contact');
         $st = db()->prepare('INSERT INTO contact_messages (name, email, subject, message) VALUES (?, ?, ?, ?)');
         $st->execute([$old['name'], $old['email'], $old['subject'], $old['message']]);
         flash('success', 'Thanks! Your message was sent.');
         redirect('contact.php');
     }
 }
+$_SESSION['contact_shown'] = time();
 require __DIR__ . '/includes/header.php';
 function field_class(array $errors, string $k): string { return isset($errors[$k]) ? ' is-invalid' : ''; }
 ?>
@@ -29,6 +40,7 @@ function field_class(array $errors, string $k): string { return isset($errors[$k
 <p>Questions, corrections, or a scholarship we should add? Tell us.</p>
 <form method="post" novalidate class="row g-3 col-lg-8" id="contact-form">
   <?= csrf_field() ?>
+  <div class="visually-hidden" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
   <div class="col-md-6">
     <label class="form-label" for="name">Your name</label>
     <input class="form-control<?= field_class($errors, 'name') ?>" id="name" name="name" maxlength="100" required value="<?= e($old['name']) ?>" aria-describedby="name-err">

@@ -69,7 +69,7 @@ require __DIR__ . '/../includes/header.php';
     <a class="btn btn-outline-secondary" href="<?= e(url('admin/audit.php')) ?>">Clear</a></div>
 </form>
 <?php if (!$rows): ?><div class="empty-state">No audit entries match.</div><?php else: ?>
-<div class="table-responsive"><table class="table table-sm align-middle">
+<div class="table-responsive" tabindex="0"><table class="table table-sm align-middle">
   <caption class="visually-hidden">Audit log entries, newest first</caption>
   <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">Record</th><th scope="col">Details</th></tr></thead>
   <tbody>

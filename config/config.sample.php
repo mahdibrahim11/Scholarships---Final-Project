@@ -15,5 +15,8 @@ return [
         'env'             => 'development',     // use 'production' on any public server (hides error details)
         'session_timeout' => 1800,              // seconds of inactivity before sign-out (FR-AUTH-04)
         'max_upload_mb'   => 5,
+        'timezone'        => 'America/Chicago', // the school's time zone: "today" and deadlines use it (PHP and MySQL)
+        'https_only'      => false,             // true on staging/production: redirects to https and sends HSTS
+        'trust_proxy'     => false,             // true only if the host puts a proxy/load balancer in front (it sends X-Forwarded-Proto)
     ],
 ];
