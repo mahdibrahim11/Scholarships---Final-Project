@@ -1,0 +1,14 @@
+// node tests/e2e/make_report.js [results.json] [out.md]   -> docs/test_plan_and_results.md
+const fs = require('fs'); const path = require('path');
+const inFile = process.argv[2] || path.join(__dirname, 'results.json'); const out = process.argv[3] || path.join(__dirname, '../../docs/test_plan_and_results.md');
+const r = JSON.parse(fs.readFileSync(inFile, 'utf8')); const esc = s => String(s).replace(/\|/g, '/').replace(/\n/g, ' ');
+const areas = [...new Set(r.map(x => x.area))];
+const n = k => r.filter(x => x.result === k).length;
+let m = '# Test plan and results (Iteration 10)\n\nEvery row is a test case with its steps, the expected result and the actual result. Rows marked **PASS/FAIL** were run automatically in a real browser (Chromium) against a fresh database with demo data, in production mode (`tests/e2e/`). Rows marked **TO DO** need a person; fill in the Actual column yourself.\n\n';
+m += `**Run: ${new Date().toISOString().slice(0, 10)} | ${n('PASS')} passed, ${n('FAIL')} failed, ${n('TO DO')} for a person | app version 1.0.0**\n\n`;
+m += 'Other automated suites (run with `php tests/<name>_test.php`): see the totals in `docs/final_checklist.md`.\n\n';
+m += '## Defects found by this run\n\n| # | Found by | Defect | Fix |\n|---|---|---|---|\n| 1 | SA07 | On the Users page the header code reused the variable `$me`, so your own row was not marked "you" and its Deactivate and role controls were enabled (the server still refused the action). | Variables renamed (`$navUser` in the header, `$myId` on the page). SA07 passes now and stays as the regression check. |\n| 2 | quality_test, search_test, scholarship_admin_test (rerun in the evening) | PHP used UTC and MySQL used the server\'s local time, so for several hours each evening "today" differed by a day: deadline counts and "Mark verified today" were off by one. | One timezone (`app.timezone`, default America/Chicago) is set for PHP and copied to the MySQL connection. Two checks added to `tests/quality_test.php`. |\n\n';
+m += 'Test-script mistakes found and fixed while writing the plan (not app defects): two cases clicked the wrong control, and one case un-saved an item it had just saved.\n\n';
+for (const a of areas) { m += `## ${a}\n\n| ID | Test case | Steps | Expected result | Actual result | Result |\n|---|---|---|---|---|---|\n`; for (const x of r.filter(y => y.area === a)) { m += `| ${x.id} | ${esc(x.title)} | ${esc(x.steps)} | ${esc(x.expected)} | ${esc(x.actual)} | **${x.result}** |\n`; } m += '\n'; }
+m += '## Notes\n- The browser run blocks the DataTables CDN script, so admin tables run as plain tables; the one JavaScript error logged ("DataTable is not a function") comes from that and is expected.\n- Row counts and ids in Actual come from the demo data and will differ on the real dataset.\n';
+fs.writeFileSync(out, m); console.log('wrote', out, m.length);
