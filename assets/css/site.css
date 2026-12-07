@@ -25,7 +25,8 @@ a:hover { color: var(--brand-dark); }
 
 
 .site-nav { background: #fff; border-bottom: 1px solid var(--line); }
-.site-nav .navbar-brand { font-weight: 700; color: var(--brand); }
+.site-nav .navbar-brand { font-weight: 700; color: var(--brand); display: inline-flex; align-items: center; gap: .6rem; }
+.site-nav .brand-mark { flex: none; }
 .site-nav .nav-link { color: var(--ink); }
 .site-nav .nav-link.active { font-weight: 700; box-shadow: inset 0 -3px 0 var(--mark); }
 

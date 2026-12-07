@@ -26,3 +26,7 @@ Import pipeline (CSV/XLSX, cleaning, validation, dedup, rollback), admin CRUD an
 
 ## Iterations 1 and 2
 Setup, requirements, ERD, schema, seed data, shared layout.
+
+## Logo
+- Added the site logo (`assets/img/logo-mark.svg`, `logo-full.svg/png`, `logo-mark-512.png`, `favicon.svg`). The navigation bar now shows the mark next to the site name, and the browser tab uses the favicon.
+- About page now links to the project's GitHub repository.

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 96" role="img" aria-label="Pathways to Scholarships">
+  <g transform="translate(8 16) scale(1)"><rect width="64" height="64" rx="14" fill="#0b5f66"/>
+  <path d="M14 54 C14 40 34 42 34 30 C34 22 22 22 24 14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M14 54 C14 40 34 42 34 30 C34 22 22 22 24 14" fill="none" stroke="#0b5f66" stroke-width="1.6" stroke-dasharray="1 5.5" stroke-linecap="round"/>
+  <path d="M46 8 L49.1 14.9 L56.6 15.7 L51 20.8 L52.6 28.2 L46 24.4 L39.4 28.2 L41 20.8 L35.4 15.7 L42.9 14.9 Z" fill="#f6c744"/></g>
+  <text x="88" y="46" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="34" font-weight="700" fill="#0b5f66">Pathways</text>
+  <text x="88" y="76" font-family="Atkinson Hyperlegible, Arial, sans-serif" font-size="22" fill="#1d2b3a">to Scholarships</text>
+</svg>
